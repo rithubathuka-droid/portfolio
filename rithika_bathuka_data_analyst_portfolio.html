@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rithika Bathuka — aspiring Data Analyst portfolio showcasing Python, SQL, Excel and Power BI projects.">
+  <title>Rithika Bathuka | Aspiring Data Analyst</title>
+  <style>
+    :root {
+      --bg: #f7f9fc; --surface: #ffffff; --ink: #17243a; --muted: #64748b;
+      --blue: #2457d6; --blue-dark: #183e9e; --line: #e5eaf2;
+      --soft: #edf3ff; --shadow: 0 16px 45px rgba(24, 48, 91, .08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 90%); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 72px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .logo { font-size: 1.12rem; font-weight: 800; letter-spacing: -.4px; }
+    .logo span { color: var(--blue); }
+    .nav-links { display: flex; gap: 25px; align-items: center; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--blue); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: white; border-radius: 9px; padding: 7px 11px; font-size: 1.1rem; }
+    .hero { padding: 100px 0 88px; background: radial-gradient(circle at 85% 20%, #e2ebff 0, transparent 30%), linear-gradient(135deg, #fff 0%, #f4f7ff 100%); }
+    .hero-grid { display: grid; grid-template-columns: 1.45fr .75fr; gap: 55px; align-items: center; }
+    .eyebrow { display: inline-block; color: var(--blue); background: var(--soft); border: 1px solid #dce7ff; padding: 6px 13px; border-radius: 999px; font-size: .82rem; font-weight: 700; margin-bottom: 20px; }
+    h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.08; letter-spacing: -2.4px; margin-bottom: 18px; }
+    h1 span { color: var(--blue); }
+    .hero p { max-width: 650px; color: var(--muted); font-size: 1.08rem; margin-bottom: 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 19px; border-radius: 10px; font-weight: 700; font-size: .93rem; transition: .2s; }
+    .btn-primary { color: white; background: var(--blue); box-shadow: 0 8px 20px rgba(36,87,214,.2); }
+    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); }
+    .btn-outline { border: 1px solid #cbd5e1; background: white; }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+    .profile-card { background: white; border: 1px solid var(--line); border-radius: 24px; padding: 30px; box-shadow: var(--shadow); text-align: center; }
+    .avatar { width: 118px; height: 118px; border-radius: 50%; margin: 0 auto 17px; display: grid; place-items: center; color: white; font-size: 2.4rem; font-weight: 800; background: linear-gradient(135deg, #2457d6, #6f91ef); box-shadow: 0 12px 28px rgba(36,87,214,.22); }
+    .profile-card h2 { font-size: 1.15rem; }
+    .profile-card p { margin: 5px 0 16px; font-size: .9rem; }
+    .status { display: inline-block; padding: 6px 11px; border-radius: 999px; background: #ecfdf3; color: #16804a; font-size: .8rem; font-weight: 700; }
+    section { padding: 78px 0; }
+    .section-head { margin-bottom: 32px; }
+    .section-kicker { color: var(--blue); text-transform: uppercase; font-size: .76rem; letter-spacing: 1.8px; font-weight: 800; }
+    h2.section-title { font-size: clamp(1.8rem, 4vw, 2.45rem); letter-spacing: -.8px; margin: 5px 0 8px; }
+    .section-desc { color: var(--muted); max-width: 690px; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 25px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 27px; box-shadow: 0 7px 24px rgba(24,48,91,.035); }
+    .panel p { color: var(--muted); }
+    .education-line { margin-top: 18px; padding-left: 17px; border-left: 3px solid var(--blue); }
+    .education-line strong { display: block; }
+    .education-line span { color: var(--muted); font-size: .92rem; }
+    .quick-facts { display: grid; gap: 13px; }
+    .fact { padding: 14px 16px; border-radius: 12px; background: #f7f9fd; }
+    .fact small { display: block; color: var(--muted); }
+    .fact strong { font-size: .98rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .skill-card { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+    .skill-card h3 { font-size: 1rem; margin-bottom: 13px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { background: var(--soft); color: #244a9e; border: 1px solid #dce7ff; border-radius: 7px; padding: 5px 9px; font-size: .82rem; font-weight: 650; }
+    .projects { background: #f0f4fb; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 19px; }
+    .project-card { background: white; border: 1px solid var(--line); border-radius: 18px; padding: 25px; display: flex; flex-direction: column; }
+    .project-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+    .project-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 12px; background: var(--soft); color: var(--blue); font-size: 1.25rem; font-weight: 800; }
+    .project-card h3 { font-size: 1.12rem; line-height: 1.35; }
+    .project-card p { color: var(--muted); font-size: .93rem; margin: 10px 0 15px; }
+    .project-card ul { padding-left: 18px; color: #526176; font-size: .9rem; margin-bottom: 18px; }
+    .project-card li { margin: 5px 0; }
+    .project-card .tags { margin-top: auto; }
+    .project-link { color: var(--blue); font-weight: 750; font-size: .9rem; margin-top: 17px; display: inline-block; }
+    .note { color: var(--muted); font-size: .85rem; margin-top: 18px; }
+    .contact-box { background: #172b52; color: white; border-radius: 22px; padding: 38px; display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .contact-box p { color: #d1dced; max-width: 600px; margin-top: 8px; }
+    .contact-box .btn { background: white; color: #183e9e; white-space: nowrap; }
+    footer { padding: 25px 0; color: var(--muted); font-size: .86rem; text-align: center; }
+    @media (max-width: 760px) {
+      .hero { padding: 70px 0; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .profile-card { max-width: 360px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .project-grid { grid-template-columns: 1fr; }
+      .contact-box { align-items: flex-start; flex-direction: column; padding: 28px; }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 71px; left: 0; right: 0; padding: 18px 5%; background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .nav-links.open { display: flex; }
+    }
+    @media (max-width: 460px) { .skills-grid { grid-template-columns: 1fr; } h1 { letter-spacing: -1.4px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="logo" href="#home">Rithika<span>.</span></a>
+      <button class="menu-btn" aria-label="Toggle navigation" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+      <div class="nav-links">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">ASPIRING DATA ANALYST</span>
+          <h1>Hi, I'm <span>Rithika Bathuka.</span></h1>
+          <p>I’m a B.Tech student interested in turning raw data into clear, useful insights. I work with Python, SQL, Excel and Power BI to explore datasets, understand trends and build interactive dashboards.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">Explore My Projects</a>
+            <a class="btn btn-outline" href="https://github.com/rithubathuka-droid" target="_blank" rel="noopener">Visit GitHub ↗</a>
+          </div>
+        </div>
+        <aside class="profile-card">
+          <div class="avatar">RB</div>
+          <h2>Rithika Bathuka</h2>
+          <p>Aspiring Data Analyst</p>
+          <span class="status">Open to learning opportunities</span>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Get to know me</span>
+          <h2 class="section-title">About Me</h2>
+          <p class="section-desc">A curious learner building practical data analytics skills through hands-on projects.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>I am currently pursuing my Bachelor of Technology and developing my skills in data analysis and business intelligence. Through project work, I have practiced cleaning datasets, writing SQL queries, performing exploratory data analysis and presenting findings through Power BI dashboards. I enjoy learning how data can help answer business questions and support better decisions.</p>
+          </div>
+          <div class="panel" id="education">
+            <h3>Education</h3>
+            <div class="education-line">
+              <strong>Bachelor of Technology (B.Tech)</strong>
+              <span>Sreenidhi Institute of Science and Technology</span><br>
+              <span>Currently pursuing — 2nd Year · Expected graduation: 2029</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" style="background:#fff;">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">What I work with</span>
+          <h2 class="section-title">Technical Skills</h2>
+          <p class="section-desc">Tools and concepts I have used in my learning and project work.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card"><h3>Programming & Querying</h3><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span></div></div>
+          <div class="skill-card"><h3>Data Visualization</h3><div class="tags"><span class="tag">Power BI</span><span class="tag">Excel</span></div></div>
+          <div class="skill-card"><h3>Python Libraries</h3><div class="tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span></div></div>
+          <div class="skill-card"><h3>Databases</h3><div class="tags"><span class="tag">SQL Server</span><span class="tag">MySQL</span></div></div>
+          <div class="skill-card"><h3>Developer Tools</h3><div class="tags"><span class="tag">Jupyter Notebook</span><span class="tag">VS Code</span><span class="tag">SSMS</span><span class="tag">Git</span><span class="tag">GitHub</span></div></div>
+          <div class="skill-card"><h3>Core Concepts</h3><div class="tags"><span class="tag">Data Cleaning</span><span class="tag">EDA</span><span class="tag">Data Analysis</span><span class="tag">KPI Reporting</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">What I've built</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-desc">Practical projects demonstrating data preparation, analysis and dashboard development.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-top"><div><h3>E-commerce Sales Analysis</h3></div><div class="project-icon">↗</div></div>
+            <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Excel</span></div>
+            <p>Explored online retail transactions to understand revenue trends, product performance, customer purchasing patterns and country-wise sales.</p>
+            <ul><li>Cleaned and prepared transaction data for analysis.</li><li>Used SQL to investigate sales, products and customer metrics.</li><li>Built Power BI visuals for monthly revenue and top-performing products and countries.</li></ul>
+            <a class="project-link" href="https://github.com/rithubathuka-droid" target="_blank" rel="noopener">View projects on GitHub ↗</a>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><div><h3>Customer Churn Analysis</h3></div><div class="project-icon">◎</div></div>
+            <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Power BI</span></div>
+            <p>Analyzed a telecom customer dataset containing 7,043 records to explore churn and customer retention patterns.</p>
+            <ul><li>Cleaned customer data and handled missing TotalCharges values.</li><li>Calculated churn rate, retained customers and average tenure.</li><li>Created a dashboard to communicate customer churn and retention metrics.</li></ul>
+            <a class="project-link" href="https://github.com/rithubathuka-droid" target="_blank" rel="noopener">View projects on GitHub ↗</a>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><div><h3>Marketing Campaign Analysis</h3></div><div class="project-icon">◈</div></div>
+            <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Power BI</span></div>
+            <p>Analyzed 2,240 customer records to explore demographics, spending behavior, product preferences and campaign responses.</p>
+            <ul><li>Performed data cleaning and feature engineering.</li><li>Used Python for exploratory analysis and SQL for customer and campaign queries.</li><li>Designed Power BI visuals for customer and campaign insights.</li></ul>
+            <a class="project-link" href="https://github.com/rithubathuka-droid" target="_blank" rel="noopener">View projects on GitHub ↗</a>
+          </article>
+        </div>
+        <p class="note">Project links currently point to your GitHub profile. Replace each with its individual repository URL when available.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <span class="section-kicker" style="color:#a9c2ff;">Let's connect</span>
+            <h2 class="section-title" style="color:#fff;">Contact Me</h2>
+            <p>I'm interested in learning opportunities, internships and entry-level opportunities where I can continue growing my data analytics skills.</p>
+          </div>
+          <a class="btn" href="https://github.com/rithubathuka-droid" target="_blank" rel="noopener">GitHub Profile ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">© <span id="year"></span> Rithika Bathuka · Aspiring Data Analyst</div></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
